@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ankita Srivastava — AI Product Manager</title>
+<meta name="description" content="AI Product Manager with 5+ years shipping LLM-powered products. Portfolio of case studies, skills, and product thinking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Syne:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+
+/* ── Tokens ── */
+:root{
+  --ink:#141210;
+  --ink2:#3d3733;
+  --muted:#8a8680;
+  --rule:#e8e4de;
+  --bg:#faf9f6;
+  --card:#ffffff;
+  --teal:#0f6e56;
+  --teal-mid:#1d9e75;
+  --teal-lite:#e1f5ee;
+  --teal-2:#9fe1cb;
+  --amber:#854f0b;
+  --amber-lite:#faeeda;
+  --coral:#993c1d;
+  --coral-lite:#faece7;
+  --serif:'Lora',Georgia,serif;
+  --sans:'Syne',system-ui,sans-serif;
+  --radius:12px;
+  --radius-sm:8px;
+}
+
+/* ── Base ── */
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+
+/* ── Nav ── */
+.nav{position:sticky;top:0;z-index:100;height:56px;background:rgba(250,249,246,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.2rem,4vw,3rem)}
+.nav-name{font-family:var(--serif);font-size:16px;letter-spacing:-.01em}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);transition:color .15s}
+.nav-links a:hover{color:var(--teal)}
+.nav-cta{background:var(--teal);color:#fff!important;padding:6px 16px;border-radius:6px;font-size:12px;font-weight:500}
+.nav-cta:hover{opacity:.88}
+
+/* ── Layout ── */
+.wrap{max-width:900px;margin:0 auto;padding:0 clamp(1.2rem,4vw,2.5rem)}
+
+/* ── Section scaffold ── */
+section{padding:4.5rem 0;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:none}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:2.25rem}
+.sec-num{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.sec-title{font-family:var(--serif);font-size:1.65rem;font-weight:400;letter-spacing:-.02em}
+.sec-rule{flex:1;height:1px;background:var(--rule)}
+
+/* ── Hero ── */
+.hero{padding:5.5rem 0 4.5rem;border-bottom:1px solid var(--rule)}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';display:block;width:24px;height:1.5px;background:var(--teal-mid)}
+.hero h1{font-family:var(--serif);font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:400;line-height:1.15;letter-spacing:-.025em;margin-bottom:1.4rem}
+.hero h1 em{font-style:italic;color:var(--teal-mid)}
+.hero-bio{font-size:15.5px;color:var(--ink2);line-height:1.75;max-width:540px;margin-bottom:2.25rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px}
+.meta-chip{font-size:12.5px;padding:6px 14px;border-radius:20px;border:1px solid var(--rule);color:var(--ink2);background:var(--card)}
+.meta-chip.accent{background:var(--teal-lite);border-color:var(--teal-2);color:var(--teal);font-weight:500}
+.meta-chip a{color:inherit}
+
+/* ── Metrics row ── */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;margin-bottom:3rem}
+.metric{background:var(--card);padding:1.5rem 1.25rem;text-align:center}
+.metric-num{font-family:var(--serif);font-size:2.2rem;font-weight:400;color:var(--teal);display:block;line-height:1}
+.metric-lbl{font-size:12px;color:var(--muted);display:block;margin-top:6px;line-height:1.4}
+
+/* ── Case cards ── */
+.case{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;margin-bottom:1.5rem;transition:border-color .2s,box-shadow .2s}
+.case:hover{border-color:var(--teal-2);box-shadow:0 4px 28px rgba(15,110,86,.07)}
+.case-top{display:grid;grid-template-columns:1fr auto;align-items:start;gap:1rem;padding:1.6rem 1.9rem 1.3rem;border-bottom:1px solid var(--rule)}
+.case-tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;padding:3px 11px;border-radius:20px;background:var(--teal-lite);color:var(--teal);margin-bottom:8px}
+.case-tag.amber{background:var(--amber-lite);color:var(--amber)}
+.case-tag.coral{background:var(--coral-lite);color:var(--coral)}
+.case-name{font-family:var(--serif);font-size:1.15rem;font-weight:400;line-height:1.3;color:var(--ink)}
+.case-stat{text-align:right;flex-shrink:0}
+.stat-num{font-family:var(--serif);font-size:2.1rem;font-weight:400;line-height:1;color:var(--teal);display:block}
+.stat-num.warn{color:var(--coral)}
+.stat-lbl{font-size:11px;color:var(--muted);display:block;margin-top:3px}
+.case-grid{display:grid;grid-template-columns:1fr 1fr}
+.case-cell{padding:1.1rem 1.9rem;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.case-cell:nth-child(even){border-right:none}
+.case-cell:nth-last-child(-n+2){border-bottom:none}
+.cell-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
+.cell-txt{font-size:13.5px;color:var(--ink2);line-height:1.6}
+.cell-txt b{color:var(--ink);font-weight:600}
+
+/* ── Skill groups ── */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.skill-group{background:var(--card);border:1px solid var(--rule);border-radius:var(--radius);padding:1.2rem 1.4rem}
+.skill-grp-name{font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:.75rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;color:var(--ink2);background:var(--bg);border:1px solid var(--rule);padding:3px 10px;border-radius:20px}
+.chip.hi{background:var(--teal-lite);border-color:var(--teal-2);color:var(--teal);font-weight:600}
+
+/* ── Thinking cards ── */
+.think-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.think-card{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--teal-mid);border-radius:0 var(--radius) var(--radius) 0;padding:1.3rem 1.5rem;transition:border-left-color .2s}
+.think-card:hover{border-left-color:var(--teal)}
+.think-title{font-family:var(--serif);font-size:1rem;font-weight:500;color:var(--ink);margin-bottom:7px}
+.think-desc{font-size:13.5px;color:var(--ink2);line-height:1.65}
+
+/* ── Resume strip ── */
+.resume-strip{background:var(--ink);border-radius:var(--radius);padding:2rem 2.25rem;display:flex;align-items:center;justify-content:space-between;gap:2rem}
+.resume-strip h3{font-family:var(--serif);font-size:1.2rem;font-weight:400;color:#fff;margin-bottom:5px}
+.resume-strip p{font-size:13px;color:rgba(255,255,255,.5);line-height:1.55}
+.resume-btn{display:inline-flex;align-items:center;gap:7px;background:var(--teal-mid);color:#fff;font-size:13px;font-weight:600;padding:11px 22px;border-radius:8px;white-space:nowrap;transition:opacity .15s;flex-shrink:0}
+.resume-btn:hover{opacity:.88}
+
+/* ── Footer ── */
+footer{padding:2rem clamp(1.2rem,4vw,3rem);display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp .5s ease both}
+.hero>*:nth-child(1){animation-delay:.05s}
+.hero>*:nth-child(2){animation-delay:.12s}
+.hero>*:nth-child(3){animation-delay:.2s}
+.hero>*:nth-child(4){animation-delay:.28s}
+
+/* ── Responsive ── */
+@media(max-width:640px){
+  .nav-links{display:none}
+  .case-top{grid-template-columns:1fr}
+  .case-stat{text-align:left}
+  .case-grid{grid-template-columns:1fr}
+  .case-cell{border-right:none}
+  .case-cell:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+  .case-cell:last-child{border-bottom:none}
+  .think-grid{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  .resume-strip{flex-direction:column;text-align:center}
+  footer{flex-direction:column;gap:6px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-name">Ankita Srivastava</span>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#thinking">Thinking</a>
+    <a href="#resume">Resume</a>
+    <a href="mailto:iankitasrivastav@gmail.com" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="wrap">
+<div class="hero">
+  <div class="hero-eyebrow">AI Product Manager · Bengaluru, India</div>
+  <h1>Building products that make<br><em>AI outputs</em> worth trusting.</h1>
+  <p class="hero-bio">5+ years shipping LLM-powered products, marketplace features, and data-driven experiences end-to-end. I work at the intersection of model evaluation, UX clarity, and measurable business outcomes — carrying every feature from discovery through impact.</p>
+  <div class="hero-meta">
+    <span class="meta-chip accent">GenAInstien · Current</span>
+    <span class="meta-chip accent">IBM Certified AI PM</span>
+    <span class="meta-chip"><a href="mailto:iankitasrivastav@gmail.com">iankitasrivastav@gmail.com</a></span>
+    <span class="meta-chip"><a href="https://www.linkedin.com/in/ankita-srivastava-9a6032125" target="_blank">LinkedIn ↗</a></span>
+    <span class="meta-chip">+91 79850 38123</span>
+  </div>
+</div>
+</div>
+
+<!-- CASE STUDIES -->
+<div class="wrap">
+<section id="work">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <span class="sec-title">Case studies</span>
+    <div class="sec-rule"></div>
+  </div>
+
+  <!-- Impact row -->
+  <div class="metrics">
+    <div class="metric">
+      <span class="metric-num">+38%</span>
+      <span class="metric-lbl">User action rate on<br>high-confidence AI outputs</span>
+    </div>
+    <div class="metric">
+      <span class="metric-num">+18%</span>
+      <span class="metric-lbl">Checkout conversion via<br>pricing clarity redesign</span>
+    </div>
+    <div class="metric">
+      <span class="metric-num">100%</span>
+      <span class="metric-lbl">On-time launch record<br>across 18 launches</span>
+    </div>
+  </div>
+
+  <!-- CS 1 -->
+  <div class="case">
+    <div class="case-top">
+      <div>
+        <div class="case-tag">GenAInstien · 2023–24 · AI / LLMs</div>
+        <div class="case-name">AI confidence threshold calibration for enterprise outputs</div>
+      </div>
+      <div class="case-stat">
+        <span class="stat-num">−52%</span>
+        <span class="stat-lbl">support escalations</span>
+      </div>
+    </div>
+    <div class="case-grid">
+      <div class="case-cell">
+        <span class="cell-lbl">Problem</span>
+        <span class="cell-txt">AI outputs surfaced with <b>identical visual confidence</b> whether the model was certain or guessing. Enterprise clients couldn't distinguish reliable answers from hallucinations — eroding renewal trust.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Solution</span>
+        <span class="cell-txt">Designed a <b>3-tier confidence system</b> (High / Medium / Low) with routing rules. Led LLM evaluation framework with data science covering accuracy, latency, cost, and hallucination rate.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Key trade-off</span>
+        <span class="cell-txt">Chose higher-accuracy model at <b>3× inference cost</b> for the high-confidence tier. Justified by support ticket ROI within 45 days. Accepted 18% infra cost increase to protect enterprise NPS.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Impact</span>
+        <span class="cell-txt"><b>+38% user action rate</b> on high-confidence outputs. <b>−52% support escalations.</b> System adopted as platform standard across 2 additional product lines. Model eval cycle cut from 3 weeks to 8 days.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CS 2 -->
+  <div class="case">
+    <div class="case-top">
+      <div>
+        <div class="case-tag">GenAInstien · 2024 · Checkout / Payments</div>
+        <div class="case-name">Improving conversion in the booking checkout flow</div>
+      </div>
+      <div class="case-stat">
+        <span class="stat-num">+18%</span>
+        <span class="stat-lbl">conversion lift</span>
+      </div>
+    </div>
+    <div class="case-grid">
+      <div class="case-cell">
+        <span class="cell-lbl">Problem</span>
+        <span class="cell-txt"><b>35% drop-off</b> at the payment stage. Users were abandoning not because of price, but confusion about what they were actually paying for.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Insight</span>
+        <span class="cell-txt">Mixpanel funnel analysis + 12 user interviews surfaced a single root cause: the pricing breakdown showed <b>4 fee line items in jargon</b> with no plain-language explanation before payment.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Hypothesis & experiment</span>
+        <span class="cell-txt">Simplifying to a <b>single total + expandable breakdown</b> would reduce cognitive friction. A/B tested via Mixpanel over 3 weeks across 4,200 sessions.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Impact</span>
+        <span class="cell-txt"><b>+18% checkout conversion</b> in treatment group. Billing-confusion support tickets fell <b>31%</b>. Shipped to 100% of users in week 4.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CS 3 — Failed experiment -->
+  <div class="case">
+    <div class="case-top">
+      <div>
+        <div class="case-tag coral">GenAInstien · 2024 · Failed Experiment</div>
+        <div class="case-name">When personalisation made users trust us less</div>
+      </div>
+      <div class="case-stat">
+        <span class="stat-num warn">−9%</span>
+        <span class="stat-lbl">conversion (treatment)</span>
+      </div>
+    </div>
+    <div class="case-grid">
+      <div class="case-cell">
+        <span class="cell-lbl">Hypothesis</span>
+        <span class="cell-txt">Pre-selecting a user's most-used payment method would reduce decision friction and increase checkout completion. Seemed like a natural follow-up to the pricing clarity win.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">What happened</span>
+        <span class="cell-txt">Treatment group converted <b>9% lower</b>. Support tickets were <b>3.2× higher</b>. Users questioned whether their card was saved without consent. Experiment called at week 4.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Root cause</span>
+        <span class="cell-txt">Checkout is a <b>verification</b> environment, not a decision one. Users arrive to confirm, not choose. Any unexpected visual change breaks the confirmation loop and introduces trust doubt.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">What changed</span>
+        <span class="cell-txt">Introduced a <b>checkout experiment checklist</b> — any A/B test on the payment screen now requires qualitative research sign-off and a tighter guardrail threshold of 1.3× baseline.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CS 4 -->
+  <div class="case">
+    <div class="case-top">
+      <div>
+        <div class="case-tag amber">Struoindia · 2021–23 · Delivery</div>
+        <div class="case-name">18-month zero-miss launch record on mobile + web platform</div>
+      </div>
+      <div class="case-stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-lbl">on-time launches</span>
+      </div>
+    </div>
+    <div class="case-grid">
+      <div class="case-cell">
+        <span class="cell-lbl">Context</span>
+        <span class="cell-txt">Sole PM owning full product lifecycle for mobile (iOS/Android) + web. Cross-functional squad of 12 across engineering, design, and QA with competing stakeholder priorities.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Root problem fixed</span>
+        <span class="cell-txt">Late-breaking scope changes and misaligned QA expectations were killing launches. Moved <b>stakeholder sign-off to the PRD phase</b> — not the end of sprint.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Approach</span>
+        <span class="cell-txt">Introduced discovery-before-sprint ceremonies. PRDs with explicit acceptance criteria. Jira + Confluence as single source of truth for all 3 squads before any code was written.</span>
+      </div>
+      <div class="case-cell">
+        <span class="cell-lbl">Impact</span>
+        <span class="cell-txt"><b>18 consecutive on-time launches.</b> Sprint velocity increased QoQ. Rework reduced by catching misalignment 2 weeks earlier in the cycle.</span>
+      </div>
+    </div>
+  </div>
+
+</section>
+</div>
+
+<!-- SKILLS -->
+<div class="wrap">
+<section id="skills">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <span class="sec-title">Skills &amp; tools</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-grp-name">AI / LLMs</div>
+      <div class="chips">
+        <span class="chip hi">LLMs</span>
+        <span class="chip hi">RAG</span>
+        <span class="chip hi">Prompt Engineering</span>
+        <span class="chip">AI Eval Frameworks</span>
+        <span class="chip">Generative AI</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-grp-name">Analytics &amp; experimentation</div>
+      <div class="chips">
+        <span class="chip hi">Mixpanel</span>
+        <span class="chip hi">A/B Testing</span>
+        <span class="chip hi">SQL</span>
+        <span class="chip">Funnel Analysis</span>
+        <span class="chip">Dashboards</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-grp-name">Product craft</div>
+      <div class="chips">
+        <span class="chip hi">PRD Writing</span>
+        <span class="chip hi">APIs</span>
+        <span class="chip">Roadmap Strategy</span>
+        <span class="chip">User Research</span>
+        <span class="chip">Mobile PM (iOS/Android)</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-grp-name">Execution</div>
+      <div class="chips">
+        <span class="chip hi">Jira</span>
+        <span class="chip hi">Confluence</span>
+        <span class="chip">Agile / Scrum</span>
+        <span class="chip">Stakeholder Management</span>
+        <span class="chip">0→1 Products</span>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- THINKING -->
+<div class="wrap">
+<section id="thinking">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <span class="sec-title">Product thinking</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="think-grid">
+    <div class="think-card">
+      <div class="think-title">LLM cost vs. accuracy trade-off framework</div>
+      <div class="think-desc">Built a decision matrix for when to accept higher inference costs for model accuracy — applied in production to justify a 3× cost increase that returned ROI within 45 days via support ticket reduction.</div>
+    </div>
+    <div class="think-card">
+      <div class="think-title">Staynest marketplace PRD</div>
+      <div class="think-desc">Full PRD for a rental booking marketplace — 3 personas, 10 feature modules, 15 KPIs, trust & safety design, and a Phase 2 AI recommendations roadmap.</div>
+    </div>
+    <div class="think-card">
+      <div class="think-title">AI feedback loop architecture</div>
+      <div class="think-desc">Designed a user signal → model retraining → threshold recalibration loop that cut the model evaluation cycle from 3 weeks to 8 days with no new engineering sprints.</div>
+    </div>
+    <div class="think-card">
+      <div class="think-title">PRD template: AI feature acceptance criteria</div>
+      <div class="think-desc">Reusable template for probabilistic AI features — covering confidence thresholds, fallback behaviours, eval metrics, and human-in-the-loop routing. Used across 3 product lines.</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- RESUME -->
+<div class="wrap">
+<section id="resume">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <span class="sec-title">Resume</span>
+    <div class="sec-rule"></div>
+  </div>
+  <div class="resume-strip">
+    <div>
+      <h3>Ankita Srivastava — full resume</h3>
+      <p>5+ yrs · AI PM at GenAInstien · PM &amp; BA at Struoindia · IBM Certified AI PM · MBA, Banasthali Vidyapith</p>
+    </div>
+    <a class="resume-btn" href="mailto:iankitasrivastav@gmail.com?subject=Resume%20Request">Request resume →</a>
+  </div>
+</section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Ankita Srivastava · AI Product Manager · Bengaluru, 2025</span>
+  <span>iankitasrivastav@gmail.com</span>
+</footer>
+
+</body>
+</html>
